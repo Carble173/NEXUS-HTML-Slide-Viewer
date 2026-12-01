@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <title>NEXUS HTML Slide Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NEXUS</strong><small>HTML SLIDE VIEWER</small></div></div>
+      <div class="top-status"><span class="pulse"></span><span id="officeStatus">Standalone preview</span></div>
+    </header>
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="section-label">PROJECT</div>
+        <label class="dropzone" id="dropzone" for="projectFile">
+          <span class="upload-icon">↑</span><strong>Import a website</strong>
+          <small>Choose a ZIP containing HTML, CSS and JS</small>
+          <span class="file-button">Choose ZIP</span>
+        </label>
+        <input id="projectFile" type="file" accept=".zip,.html,.htm">
+        <div class="file-meta" id="fileMeta">No project loaded</div>
+        <div class="section-label tools-label">PREVIEW</div>
+        <button class="side-action active" id="refreshBtn"><span>↻</span> Refresh preview</button>
+        <button class="side-action" id="openTabBtn"><span>↗</span> Open preview in tab</button>
+        <div class="side-note"><strong>Supported files</strong><p>HTML, CSS, JavaScript, images, fonts and other files included in your ZIP.</p></div>
+        <div class="sidebar-bottom">NEXUS <span>BUILD 1.0</span></div>
+      </aside>
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><div class="eyebrow">WORKSPACE / LIVE VIEW</div><h1 id="projectTitle">Your project preview</h1></div>
+          <div class="head-actions"><button class="button secondary" id="resetBtn">Reset</button><button class="button primary" id="insertBtn" disabled>Insert snapshot into slide</button></div>
+        </div>
+        <div class="preview-shell">
+          <div class="preview-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><div class="address" id="address">nexus-preview://workspace</div><div class="preview-size">LIVE PREVIEW</div></div>
+          <div class="preview-area" id="previewArea">
+            <div class="empty-state" id="emptyState"><div class="empty-art"><span>&lt;/&gt;</span></div><h2>Your canvas is ready</h2><p>Import a website ZIP to see your HTML project here.</p><label class="button primary" for="projectFile">Import project</label></div>
+            <iframe id="preview" title="Website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"></iframe>
+          </div>
+        </div>
+        <div class="footer-hint"><span class="green-dot"></span><span id="hint">Import a ZIP to start previewing.</span><span class="footer-right">POWERPOINT COMPATIBLE WORKFLOW</span></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
