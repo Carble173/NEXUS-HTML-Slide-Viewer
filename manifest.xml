@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:type="TaskPaneApp">
+  <Id>8f10a8d4-3b7c-4e2d-9b42-5f20b0c4a611</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Carble173</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="NEXUS HTML Slide Viewer"/>
+  <Description DefaultValue="Preview HTML projects and insert a snapshot into a PowerPoint slide."/>
+  <IconUrl DefaultValue="https://github.githubassets.com/favicons/favicon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://github.githubassets.com/favicons/favicon.png"/>
+  <SupportUrl DefaultValue="https://github.com/Carble173/NEXUS-HTML-Slide-Viewer"/>
+  <AppDomains>
+    <AppDomain>https://github.com</AppDomain>
+    <AppDomain>https://cdnjs.cloudflare.com</AppDomain>
+  </AppDomains>
+  <Hosts><Host Name="Presentation"/></Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://carble173.github.io/NEXUS-HTML-Slide-Viewer/"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>
