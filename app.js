@@ -63,7 +63,7 @@
       const doc = frame.contentDocument;
       if (!doc || !doc.body || !window.html2canvas) throw new Error("Snapshot capture is not available for this preview.");
       const canvas = await html2canvas(doc.body, {backgroundColor:"#ffffff",scale:1, useCORS:true, logging:false});
-      const data = canvas.toDataURL("image/png");
+      const data = canvas.toDataURL("image/png").split(",")[1];
       await new Promise((resolve,reject) => Office.context.document.setSelectedDataAsync(data,{coercionType:Office.CoercionType.Image},r => r.status===Office.AsyncResultStatus.Succeeded?resolve():reject(r.error)));
       setHint("Snapshot inserted at the current selection in the slide.");
     } catch(err) { setHint("Could not insert snapshot: " + err.message); }
