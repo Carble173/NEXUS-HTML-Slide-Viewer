@@ -4,13 +4,12 @@
   const insertBtn = $("insertBtn"), hint = $("hint");
   let projectName = "Website preview", currentHtml = "", zipFiles = new Map(), officeReady = false;
   const setHint = text => hint.textContent = text;
-  const escapeScriptClose = s => s.replace(/<\/script/gi, "<\\/script");
   function showPreview(html, title) {
     currentHtml = html; projectName = title || "Website preview";
     frame.srcdoc = html; frame.style.display = "block"; empty.style.display = "none";
     $("projectTitle").textContent = projectName;
     $("address").textContent = "nexus-preview:// " + projectName;
-    insertBtn.disabled = false;
+    insertBtn.disabled = !officeReady;
     setHint("Preview loaded. Interactions run inside the preview frame.");
   }
   function injectAssets(html) {
@@ -46,8 +45,7 @@
     $("fileMeta").textContent = entries.length + " files · " + file.name;
   }
   async function loadHtml(file) {
-    const html = await file.text();
-    showPreview(injectCaptureBridge(html), file.name);
+    showPreview(injectCaptureBridge(await file.text()), file.name);
     $("fileMeta").textContent = file.name;
   }
   fileInput.addEventListener("change", async e => {
@@ -87,7 +85,9 @@
   insertBtn.addEventListener("click", insertSnapshot);
   if (window.Office) Office.onReady(info => {
     if (info.host === Office.HostType.PowerPoint) {
-      officeReady=true; $("officeStatus").textContent="Connected to PowerPoint";
+      officeReady = true;
+      $("officeStatus").textContent = "Connected to PowerPoint";
+      insertBtn.disabled = !currentHtml;
       setHint("PowerPoint connected. Import a website and insert a slide snapshot.");
     }
   });
