@@ -18,6 +18,11 @@
     const shim = '<base href="' + base + '"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">';
     return /<head[^>]*>/i.test(html) ? html.replace(/<head([^>]*)>/i, '<head$1>' + shim) : shim + html;
   }
+  function injectCaptureBridge(html) {
+    const bridge = '<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\\/script>' +
+      '<script>window.addEventListener("message",async function(e){if(!e.data||e.data.type!=="NEXUS_CAPTURE")return;try{if(!window.html2canvas)throw new Error("Capture library did not load");var c=await html2canvas(document.body,{backgroundColor:"#ffffff",scale:1,useCORS:true,logging:false});parent.postMessage({type:"NEXUS_CAPTURE_RESULT",data:c.toDataURL("image/png")},"*")}catch(err){parent.postMessage({type:"NEXUS_CAPTURE_ERROR",message:err.message},"*")}});<\\/script>';
+    return /<\\/body>/i.test(html) ? html.replace(/<\\/body>/i, bridge + '</body>') : html + bridge;
+  }
   async function loadZip(file) {
     if (!window.JSZip) throw new Error("The ZIP library did not load. Check your internet connection and reload.");
     const zip = await JSZip.loadAsync(file);
@@ -35,12 +40,12 @@
       const escaped = relative.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       html = html.replace(new RegExp('(["\\'])' + escaped + '\\1', "g"), '"' + url + '"');
     }
-    showPreview(injectAssets(html), file.name.replace(/\.zip$/i, ""));
+    showPreview(injectCaptureBridge(injectAssets(html)), file.name.replace(/\.zip$/i, ""));
     $("fileMeta").textContent = entries.length + " files · " + file.name;
   }
   async function loadHtml(file) {
     const html = await file.text();
-    showPreview(html, file.name);
+    showPreview(injectCaptureBridge(html), file.name);
     $("fileMeta").textContent = file.name;
   }
   fileInput.addEventListener("change", async e => {
@@ -54,16 +59,25 @@
   $("refreshBtn").addEventListener("click", () => { if(currentHtml) frame.srcdoc=currentHtml; });
   $("resetBtn").addEventListener("click", () => { frame.srcdoc="";frame.style.display="none";empty.style.display="flex";insertBtn.disabled=true;currentHtml="";$("projectTitle").textContent="Your project preview";$("fileMeta").textContent="No project loaded";setHint("Import a ZIP to start previewing."); });
   $("openTabBtn").addEventListener("click", () => { if(currentHtml){const w=window.open();if(w){w.document.open();w.document.write(currentHtml);w.document.close();}} });
+  function requestPreviewCapture() {
+    return new Promise((resolve, reject) => {
+      const listener = event => {
+        if (event.source !== frame.contentWindow || !event.data) return;
+        if (event.data.type === "NEXUS_CAPTURE_RESULT") { window.removeEventListener("message", listener); resolve(event.data.data.split(",")[1]); }
+        if (event.data.type === "NEXUS_CAPTURE_ERROR") { window.removeEventListener("message", listener); reject(new Error(event.data.message || "Preview capture failed")); }
+      };
+      window.addEventListener("message", listener);
+      frame.contentWindow.postMessage({type:"NEXUS_CAPTURE"}, "*");
+      window.setTimeout(() => { window.removeEventListener("message", listener); reject(new Error("The preview did not respond to the capture request.")); }, 20000);
+    });
+  }
   async function insertSnapshot() {
     if (!officeReady || !window.Office || !Office.context || !Office.context.document) {
       setHint("Standalone preview mode: open this add-in inside PowerPoint to insert a slide snapshot.");
       return;
     }
     try {
-      const doc = frame.contentDocument;
-      if (!doc || !doc.body || !window.html2canvas) throw new Error("Snapshot capture is not available for this preview.");
-      const canvas = await html2canvas(doc.body, {backgroundColor:"#ffffff",scale:1, useCORS:true, logging:false});
-      const data = canvas.toDataURL("image/png").split(",")[1];
+      const data = await requestPreviewCapture();
       await new Promise((resolve,reject) => Office.context.document.setSelectedDataAsync(data,{coercionType:Office.CoercionType.Image},r => r.status===Office.AsyncResultStatus.Succeeded?resolve():reject(r.error)));
       setHint("Snapshot inserted at the current selection in the slide.");
     } catch(err) { setHint("Could not insert snapshot: " + err.message); }
