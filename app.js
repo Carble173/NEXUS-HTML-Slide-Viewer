@@ -19,9 +19,11 @@
     return /<head[^>]*>/i.test(html) ? html.replace(/<head([^>]*)>/i, '<head$1>' + shim) : shim + html;
   }
   function injectCaptureBridge(html) {
-    const bridge = '<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\\/script>' +
-      '<script>window.addEventListener("message",async function(e){if(!e.data||e.data.type!=="NEXUS_CAPTURE")return;try{if(!window.html2canvas)throw new Error("Capture library did not load");var c=await html2canvas(document.body,{backgroundColor:"#ffffff",scale:1,useCORS:true,logging:false});parent.postMessage({type:"NEXUS_CAPTURE_RESULT",data:c.toDataURL("image/png")},"*")}catch(err){parent.postMessage({type:"NEXUS_CAPTURE_ERROR",message:err.message},"*")}});<\\/script>';
-    return /<\\/body>/i.test(html) ? html.replace(/<\\/body>/i, bridge + '</body>') : html + bridge;
+    const closeTag = "</scr" + "ipt>";
+    const bridge = '<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">' + closeTag +
+      '<script>window.addEventListener("message",async function(e){if(!e.data||e.data.type!=="NEXUS_CAPTURE")return;try{if(!window.html2canvas)throw new Error("Capture library did not load");var c=await html2canvas(document.body,{backgroundColor:"#ffffff",scale:1,useCORS:true,logging:false});parent.postMessage({type:"NEXUS_CAPTURE_RESULT",data:c.toDataURL("image/png")},"*")}catch(err){parent.postMessage({type:"NEXUS_CAPTURE_ERROR",message:err.message},"*")}});' + closeTag;
+    const bodyEnd = html.toLowerCase().lastIndexOf("</body>");
+    return bodyEnd >= 0 ? html.slice(0, bodyEnd) + bridge + html.slice(bodyEnd) : html + bridge;
   }
   async function loadZip(file) {
     if (!window.JSZip) throw new Error("The ZIP library did not load. Check your internet connection and reload.");
