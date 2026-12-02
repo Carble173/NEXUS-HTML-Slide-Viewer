@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <title>NEXUS Slide Browser</title>
+  <link rel="stylesheet" href="content.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="toolbar">
+      <div class="brand"><span class="mark">N</span><span class="brand-name">NEXUS <small>SLIDE BROWSER</small></span></div>
+      <button id="back" class="nav" title="Back" aria-label="Back" disabled>‹</button>
+      <button id="forward" class="nav" title="Forward" aria-label="Forward" disabled>›</button>
+      <button id="reload" class="nav" title="Reload" aria-label="Reload">↻</button>
+      <form id="addressForm" class="address">
+        <span class="lock">⌑</span>
+        <input id="address" type="text" placeholder="Enter a website address — https://example.com" spellcheck="false" autocomplete="url">
+        <button type="submit" class="go">GO</button>
+      </form>
+      <button id="external" class="nav" title="Open in browser" aria-label="Open in browser">↗</button>
+    </header>
+    <section class="stage">
+      <div id="welcome" class="welcome">
+        <div class="orbit">N<span>↗</span></div>
+        <p class="eyebrow">POWERPOINT CONTENT ADD-IN</p>
+        <h1>Your website. On your slide.</h1>
+        <p class="sub">Enter a URL above to load a live website inside this slide object. You can resize the object using PowerPoint's sizing handles.</p>
+        <div class="examples">
+          <button data-url="https://www.wikipedia.org/">Wikipedia</button>
+          <button data-url="https://www.bing.com/">Bing</button>
+          <button data-url="https://example.com/">Example site</button>
+        </div>
+      </div>
+      <iframe id="site" title="Live website on PowerPoint slide" allow="fullscreen; autoplay; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen></iframe>
+      <div id="notice" class="notice" hidden>
+        <strong>This site may not allow embedding.</strong>
+        <span>Some websites block being displayed inside another page. Try another site or use the ↗ button to open it separately.</span>
+      </div>
+    </section>
+    <footer class="status"><span class="dot"></span><span id="status">Ready — enter a website address</span><span class="right">NEXUS · LIVE SLIDE CONTENT</span></footer>
+  </main>
+  <script src="content.js"></script>
+</body>
+</html>
