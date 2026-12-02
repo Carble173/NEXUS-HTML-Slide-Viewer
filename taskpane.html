@@ -4,48 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1110">
-  <title>NEXUS HTML Slide Viewer</title>
+  <title>NEXUS Web Viewer</title>
   <link rel="stylesheet" href="styles.css">
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
   <div class="app">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark">N</div><div><strong>NEXUS</strong><small>HTML SLIDE VIEWER</small></div></div>
-      <div class="top-status"><span class="pulse"></span><span id="officeStatus">Standalone preview</span></div>
+      <div class="brand"><div class="brand-mark">N</div><div><strong>NEXUS</strong><small>WEB VIEWER</small></div></div>
+      <div class="top-status"><span class="pulse"></span><span id="connectionStatus">READY</span></div>
     </header>
-    <main class="layout">
-      <aside class="sidebar">
-        <div class="section-label">PROJECT</div>
-        <label class="dropzone" id="dropzone" for="projectFile">
-          <span class="upload-icon">↑</span><strong>Import a website</strong>
-          <small>Choose a ZIP containing HTML, CSS and JS</small>
-          <span class="file-button">Choose ZIP</span>
-        </label>
-        <input id="projectFile" type="file" accept=".zip,.html,.htm">
-        <div class="file-meta" id="fileMeta">No project loaded</div>
-        <div class="section-label tools-label">PREVIEW</div>
-        <button class="side-action active" id="refreshBtn"><span>↻</span> Refresh preview</button>
-        <button class="side-action" id="openTabBtn"><span>↗</span> Open preview in tab</button>
-        <div class="side-note"><strong>Supported files</strong><p>HTML, CSS, JavaScript, images, fonts and other files included in your ZIP.</p></div>
-        <div class="sidebar-bottom">NEXUS <span>BUILD 1.0</span></div>
-      </aside>
-      <section class="workspace">
-        <div class="workspace-head">
-          <div><div class="eyebrow">WORKSPACE / LIVE VIEW</div><h1 id="projectTitle">Your project preview</h1></div>
-          <div class="head-actions"><button class="button secondary" id="resetBtn">Reset</button><button class="button primary" id="insertBtn" disabled>Insert snapshot into slide</button></div>
+    <main class="browser">
+      <section class="browser-top">
+        <div class="browser-title"><div class="eyebrow">POWERPOINT / WEB BROWSER</div><h1>Browse the web inside PowerPoint.</h1></div>
+        <div class="browser-tools">
+          <button class="tool-button" id="backBtn" title="Back" aria-label="Back" disabled>‹</button>
+          <button class="tool-button" id="forwardBtn" title="Forward" aria-label="Forward" disabled>›</button>
+          <button class="tool-button" id="reloadBtn" title="Reload" aria-label="Reload">↻</button>
+          <button class="tool-button" id="homeBtn" title="Home" aria-label="Home">⌂</button>
+          <form id="addressForm" class="address-form">
+            <span class="lock">⌑</span>
+            <input id="addressInput" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Enter a website address (https://example.com)" aria-label="Website address">
+            <button class="go-button" type="submit">GO <span>→</span></button>
+          </form>
+          <button class="tool-button external" id="openExternalBtn" title="Open in browser" aria-label="Open in browser">↗</button>
         </div>
-        <div class="preview-shell">
-          <div class="preview-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><div class="address" id="address">nexus-preview://workspace</div><div class="preview-size">LIVE PREVIEW</div></div>
-          <div class="preview-area" id="previewArea">
-            <div class="empty-state" id="emptyState"><div class="empty-art"><span>&lt;/&gt;</span></div><h2>Your canvas is ready</h2><p>Import a website ZIP to see your HTML project here.</p><label class="button primary" for="projectFile">Import project</label></div>
-            <iframe id="preview" title="Website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"></iframe>
+        <div class="quick-links" aria-label="Quick links">
+          <span>QUICK ACCESS</span>
+          <button data-url="https://www.wikipedia.org/">Wikipedia</button>
+          <button data-url="https://www.bing.com/">Bing</button>
+          <button data-url="https://www.youtube.com/">YouTube</button>
+          <button data-url="https://www.google.com/">Google</button>
+        </div>
+      </section>
+      <section class="viewport-shell">
+        <div class="viewport-bar"><span class="viewport-indicator"></span><span id="pageLabel">New tab</span><span class="viewport-state" id="pageState">WAITING FOR ADDRESS</span></div>
+        <div class="viewport" id="viewport">
+          <div class="welcome" id="welcome">
+            <div class="welcome-symbol">N<span>↗</span></div>
+            <div class="eyebrow">NEXUS BROWSER ENGINE</div>
+            <h2>Your web, right here.</h2>
+            <p>Enter a website address above to open it in this PowerPoint panel.</p>
+            <div class="welcome-hint">TIP <span>Use the full address, such as https://example.com</span></div>
+          </div>
+          <iframe id="webFrame" title="NEXUS live website" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write; picture-in-picture" allowfullscreen></iframe>
+          <div class="blocked-message" id="blockedMessage" hidden>
+            <div class="blocked-icon">↗</div>
+            <h2>This website may block embedded viewing.</h2>
+            <p>Some sites prevent being shown inside another app. Try another website or open this address in your browser.</p>
+            <button class="button primary" id="retryBtn">Try again</button>
           </div>
         </div>
-        <div class="footer-hint"><span class="green-dot"></span><span id="hint">Import a ZIP to start previewing.</span><span class="footer-right">POWERPOINT COMPATIBLE WORKFLOW</span></div>
       </section>
+      <footer class="footer"><span class="green-dot"></span><span id="footerMessage">Ready to browse.</span><span class="footer-right">NEXUS WEB VIEWER · POWERPOINT</span></footer>
     </main>
   </div>
   <script src="app.js"></script>
