@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:type="ContentApp">
+
+  <Id>8b0e9c42-6c11-4c6d-9b22-2a1d8f74c631</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>NEXUS</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+
+  <DisplayName DefaultValue="NEXUS Slide Browser"/>
+  <Description DefaultValue="Place an interactive live website viewer directly on a PowerPoint slide."/>
+
+  <SupportUrl DefaultValue="https://carble173.github.io/NEXUS-HTML-Slide-Viewer/"/>
+
+  <AppDomains>
+    <AppDomain>https://carble173.github.io</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://carble173.github.io/NEXUS-HTML-Slide-Viewer/content.html"/>
+    <RequestedWidth>960</RequestedWidth>
+    <RequestedHeight>540</RequestedHeight>
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>
