@@ -1,0 +1,1 @@
+Trigger file for the first automated NEXUS WebShape Windows build. Safe to delete after the build is verified.
