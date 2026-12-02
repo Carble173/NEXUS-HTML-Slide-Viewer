@@ -10,8 +10,8 @@
   <ProviderName>NEXUS</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
 
-  <DisplayName DefaultValue="NEXUS HTML Slide Viewer"/>
-  <Description DefaultValue="Preview HTML projects and insert slide-ready snapshots."/>
+  <DisplayName DefaultValue="NEXUS Web Viewer"/>
+  <Description DefaultValue="Browse live websites inside PowerPoint."/>
 
   <IconUrl DefaultValue="https://carble173.github.io/NEXUS-HTML-Slide-Viewer/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://carble173.github.io/NEXUS-HTML-Slide-Viewer/assets/icon-80.png"/>
