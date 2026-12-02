@@ -1,0 +1,43 @@
+name: Build NEXUS WebShape (Windows)
+
+on:
+  push:
+    branches:
+      - nexus-webshape-build
+    paths:
+      - "NEXUS-WebShape/**"
+      - ".github/workflows/build-webshape.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore NEXUS-WebShape/NEXUS.WebShape/NEXUS.WebShape.csproj
+
+      - name: Publish Windows x64 application
+        run: dotnet publish NEXUS-WebShape/NEXUS.WebShape/NEXUS.WebShape.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Package application
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath NEXUS-WebShape-Windows.zip -Force
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-WebShape-Windows
+          path: NEXUS-WebShape-Windows.zip
+          if-no-files-found: error
+          retention-days: 14
